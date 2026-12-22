@@ -1,12 +1,12 @@
 # User Scenarios and Jobs to Be Done
 
-These scenarios describe what the primary users ([U-01, U-02](TARGET_USERS.md)) are trying to get done. Each one names the capabilities involved ([Capability map](PRODUCT_CAPABILITY_MAP.md)) and whether the proposed MVP covers it ([MVP definition](MVP_DEFINITION.md)).
+These scenarios describe what the primary users ([U-01, U-02](TARGET_USERS.md)) are trying to get done. Each one names the capabilities involved ([Capability map](PRODUCT_CAPABILITY_MAP.md)) and whether the approved MVP direction covers it ([MVP definition](MVP_DEFINITION.md)). [Skill portfolio](SKILL_PORTFOLIO.md) maps each skill to these scenarios.
 
 They describe intended future behavior. **None of this is implemented.**
 
 Job format: *When [situation], I want to [motivation], so I can [outcome].*
 
----
+## Scenarios
 
 ### S-01: Integrate AgentForge into an existing repository
 
@@ -19,8 +19,8 @@ Job format: *When [situation], I want to [motivation], so I can [outcome].*
 ### S-02: Start a new software project
 
 - **Job:** When I start a new project with an agent, I want the agent to settle requirements and constraints before generating code, so I can avoid an over-engineered first version.
-- **Flow:** A requirements skill clarifies goals and constraints, and a planning skill proposes the smallest viable structure.
-- **Capabilities:** Skills (requirements, planning), Behavioral guidance.
+- **Flow:** The Task Planning skill clarifies goals, constraints, and acceptance criteria, then proposes the smallest viable structure.
+- **Capabilities:** Skills (task planning), Behavioral guidance.
 - **MVP:** Partly. Skills are included; no project scaffolding is.
 
 ### S-03: Ask an agent to implement a feature
@@ -29,17 +29,17 @@ Job format: *When [situation], I want to [motivation], so I can [outcome].*
 - **Flow:**
   1. Task definition with goal, allowed paths, and acceptance criteria. Its size depends on risk (EP-10).
   2. Implementation within those boundaries.
-  3. Verification: tests, build, and a scope check.
+  3. Verification: the agent runs the project's tests and build; the scope check runs independently.
   4. Completion report linking each criterion to evidence.
 - **Capabilities:** Workflow management, Skills, Verification.
-- **MVP:** Yes. The scope check depends on Q-001 / PD-014.
+- **MVP:** Yes, including the scope check (PD-014).
 
 ### S-04: Fix a software defect
 
 - **Job:** When there's a bug, I want the agent to reproduce it, find the root cause, fix it minimally, and prove the fix, so I can merge without fear of regressions.
 - **Flow:** Reproduce, ideally with a failing test → diagnose → minimal fix → test passes → no unrelated changes.
 - **Proportionality:** A simple bug uses a lightweight task definition, not a full specification.
-- **MVP:** Yes (debugging skill).
+- **MVP:** Yes (Systematic Debugging skill).
 
 ### S-05: Review AI-generated changes
 
@@ -52,13 +52,14 @@ Job format: *When [situation], I want to [motivation], so I can [outcome].*
 - **Job:** When the agent changes files I didn't expect, I want this flagged automatically, so I can catch scope creep and unrelated edits.
 - **Flow:** The task declares allowed and protected paths. A deterministic check compares the Git change against them and reports violations. It runs whether or not the agent "remembered."
 - **Note:** This is the main differentiating scenario ([Competitive landscape §4](COMPETITIVE_LANDSCAPE.md#4-differentiation-hypothesis)).
-- **MVP:** Depends on Q-001 / PD-014. If the deterministic check is deferred, the MVP can offer only an advisory self-check.
+- **Limits:** The check runs after changes are made. It reports violations but does not prevent them, and a pass says nothing about correctness.
+- **MVP:** Yes, P0 (PD-014).
 
 ### S-07: Verify task completion
 
 - **Job:** When the agent says it's finished, I want completion to require evidence, so I'm not misled by unsupported claims.
 - **Flow:** The completion report lists each acceptance criterion with its evidence (command, result, or file reference) or marks it explicitly as unverified.
-- **MVP:** Yes (advisory format). Deterministic validation of the report is P1.
+- **MVP:** Yes (Verification skill and completion report format, both advisory). Deterministic validation of the report is P1.
 
 ### S-08: Switch between Claude Code and Codex
 
@@ -83,7 +84,7 @@ Job format: *When [situation], I want to [motivation], so I can [outcome].*
 | S-03 Implement feature | Yes | Deterministic report validation (P1) |
 | S-04 Fix defect | Yes | — |
 | S-05 Review changes | Yes | — |
-| S-06 Out-of-scope detection | **Owner decision (Q-001)** | — |
+| S-06 Out-of-scope detection | Yes (deterministic, read-only) | — |
 | S-07 Verify completion | Advisory format | Deterministic evidence checks (P1) |
 | S-08 Switch agents | Yes | Additional agents (P2) |
 | S-09 Preserve project rules | Yes | — |

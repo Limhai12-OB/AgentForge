@@ -1,6 +1,6 @@
 # Development Roadmap (Preliminary)
 
-**Status: PROPOSED (PD-028).** No dates are assigned and no delivery is guaranteed. Every phase ends with explicit owner acceptance (PD-009). The roadmap is revised at each milestone.
+**Status: PROPOSED (PD-028)**, updated for the approved MVP direction (PD-013, PD-014, PD-030). No dates are assigned and no delivery is guaranteed. Every phase ends with explicit owner acceptance (PD-009). The roadmap is revised at each milestone.
 
 ## Overview
 
@@ -12,13 +12,13 @@
 | 3 | Engineering constitution | Binding principles, control labels, tiers | **MVP** |
 | 4 | Skills framework | P0 skills in Agent Skills format | **MVP** |
 | 5 | Claude Code and Codex integrations | Shared source plus thin adapters; compatibility validation | **MVP** |
-| 6 | CLI foundation | Minimal tool entry point | MVP slice **only if PD-014 is approved**; otherwise P1 |
-| 7 | Verification engine | Scope check (slice) → tests, build, evidence | MVP slice **only if PD-014 is approved**; rest P1 |
+| 6 | CLI foundation | Minimal tool entry point | **MVP slice**: only what the scope check needs; rest P1 |
+| 7 | Verification engine | Scope check (slice) → tests, build, evidence | **MVP slice**: read-only scope verification (P0); rest deferred |
 | 8 | Project context engine | Deterministic discovery and conventions | P1 |
 | 9 | Research and benchmarking | Evaluation per [strategy](../discovery/EVALUATION_STRATEGY.md) | P1/P2 |
 | 10 | Open-source release readiness | First public release | Release gate |
 
-**Ordering note.** If PD-014 is approved, a thin, read-only slice of Phases 6–7 is delivered with Phases 3–5 as the first usable release, and the rest of Phases 6–7 follows. Phase 10 readiness work may run alongside other phases, but the release itself waits for owner approval.
+**Ordering note.** Because PD-014 is approved, a thin, read-only slice of Phases 6–7 is delivered with Phases 3–5 as the first usable release, and the rest of Phases 6–7 follows. Phase 10 readiness work may run alongside other phases, but the release itself waits for owner approval.
 
 ---
 
@@ -28,15 +28,15 @@
 - **Dependencies:** Approved decisions PD-001 to PD-009.
 - **Deliverables:** `docs/discovery/*`, references, roadmap, status, and open-source foundation files.
 - **Entry criteria:** Repository exists and owner decisions are recorded.
-- **Exit criteria:** AC-001 to AC-018 assessed ([Discovery validation](../discovery/DISCOVERY_VALIDATION.md)); owner accepts.
+- **Exit criteria:** AC-001 to AC-018 assessed ([Discovery validation](../discovery/DISCOVERY_VALIDATION.md)) and RAC-001 to RAC-018 assessed ([Discovery remediation](../discovery/DISCOVERY_REMEDIATION.md)); owner accepts.
 - **Major risks:** Unverified hypotheses (RL-07); naming (R-013).
-- **Required owner approvals:** Milestone acceptance; answers to Q-001 to Q-006.
+- **Required owner approvals:** Milestone acceptance. Q-001 to Q-006 were answered at Checkpoint A.
 
 ## Phase 1: Requirements engineering
 
 - **Objective:** Turn discovery into testable product requirements and MVP acceptance criteria.
-- **Dependencies:** Phase 0 accepted; Q-001 and Q-002 answered.
-- **Deliverables:** Functional and non-functional requirements with IDs; requirement traceability to problems (P-xx) and scenarios (S-xx); tier criteria; P0 skill list; instruction footprint budget.
+- **Dependencies:** Phase 0 accepted.
+- **Deliverables:** Functional and non-functional requirements with IDs; requirement traceability to problems (P-xx) and scenarios (S-xx); tier criteria (Q-009); requirements for the six approved skills; scope verification semantics (Q-013 to Q-028); instruction footprint budget.
 - **Entry criteria:** Phase 0 accepted.
 - **Exit criteria:** Every P0 capability has testable requirements; no unresolved conflicts with approved decisions.
 - **Major risks:** Over-specification (R-003); scope expansion (R-016).
@@ -64,20 +64,20 @@
 
 ## Phase 4: Skills framework
 
-- **Objective:** The P0 skills (Q-005) in Agent Skills format.
+- **Objective:** The six approved skills ([Skill portfolio](../discovery/SKILL_PORTFOLIO.md), PD-030) in Agent Skills format.
 - **Dependencies:** Phase 3.
 - **Deliverables:** Skill directories; validation against the spec; usage examples.
-- **Entry criteria:** Constitution approved; skill list approved.
+- **Entry criteria:** Constitution approved; skill requirements and identifiers approved (Q-029).
 - **Exit criteria:** All skills pass format validation; each maps to scenarios S-xx.
-- **Major risks:** Overlap with existing frameworks (R-017); IP (R-014).
-- **Required owner approvals:** Skill set.
+- **Major risks:** Overlap with existing frameworks (R-017); IP (R-014); name collisions (R-018).
+- **Required owner approvals:** Skill content; any change to the approved set.
 
 ## Phase 5: Claude Code and Codex integrations
 
 - **Objective:** One shared source of instructions and skills that works in both agents.
 - **Dependencies:** Phases 3–4.
 - **Deliverables:** Placement and layering conventions; installation documentation; compatibility validation; recorded tested agent versions.
-- **Entry criteria:** Skills complete; vendor docs re-verified (RL-03, RL-08).
+- **Entry criteria:** Skills complete; vendor docs re-verified, including behavior tests for skill discovery (C-011).
 - **Exit criteria:** Scenarios S-01, S-03, S-04, S-08, and S-09 work in both agents by following the docs.
 - **Major risks:** Vendor changes (R-009, R-010).
 - **Required owner approvals:** Integration approach.
@@ -85,7 +85,7 @@
 ## Phase 6: CLI foundation
 
 - **Objective:** A minimal local tool entry point, only as large as the verification work needs.
-- **Dependencies:** Phase 2 (runtime); PD-014.
+- **Dependencies:** Phase 2 (runtime, PD-021). The scope is set by PD-014.
 - **Deliverables:** Installable tool; configuration format for task scope; tests.
 - **Entry criteria:** Runtime approved.
 - **Exit criteria:** Installs cleanly on supported platforms; no network access; no telemetry.
@@ -94,7 +94,7 @@
 
 ## Phase 7: Verification engine
 
-- **Objective:** Deterministic checks: scope first, then tests, build, evidence, and quality-gate reporting.
+- **Objective:** Deterministic checks: read-only scope verification first (MVP). Tests, build, evidence, and quality-gate reporting come later and need separate approval.
 - **Dependencies:** Phase 6.
 - **Deliverables:** Scope check (allowed and protected paths); later, command execution under a safety model; evidence report.
 - **Entry criteria:** Task definition format approved.
@@ -125,9 +125,9 @@
 ## Phase 10: Open-source release readiness
 
 - **Objective:** First public release.
-- **Dependencies:** MVP phases complete; naming decision (PD-024); distribution (PD-025).
+- **Dependencies:** MVP phases complete, including the Phase 6–7 slice; trademark check (RL-06); distribution and package naming (PD-025).
 - **Deliverables:** Release notes; versioning policy; installation verified from scratch; security policy confirmed.
-- **Entry criteria:** MVP acceptance criteria met.
+- **Entry criteria:** MVP acceptance criteria met; private vulnerability reporting enabled and verified (PD-022).
 - **Exit criteria:** Owner approves the release.
 - **Major risks:** Naming conflicts (R-013); maintenance burden (R-015).
 - **Required owner approvals:** Release, version, and announcement.

@@ -21,17 +21,19 @@ Wording is original to AgentForge. Similar ideas elsewhere are recorded in [Comp
 
 ## 2. Proportionality
 
-Process should grow with **risk**, not habit. This is a proposed tiering (PD-017). Thresholds will be refined in requirements engineering.
+Process should grow with **risk**, not habit. These tiers are **preliminary** (PD-017). PROMPT-002 will set formal classification rules and mandatory requirements.
 
-| Tier | Typical tasks | Requirements | Planning | Verification | Human approval |
-|---|---|---|---|---|---|
-| **T0 Trivial** | Typo, comment, one-line config | Implicit in the request | None | Relevant check if one exists; show the diff | None beyond the request |
-| **T1 Standard** | Bug fix, small feature in known code | 1–3 sentence goal plus acceptance criteria | Brief, optional | Tests and build for the affected area; scope check; evidence report | None beyond the request |
-| **T2 Significant** | Multi-module feature, new dependency, public API change | Written task with scope and criteria | Written plan with checkpoints | Full test suite; scope check; evidence for every criterion | Approve the plan before implementing |
-| **T3 Critical** | Architecture migration, security-sensitive code, data migration, release | Specification | Design reviewed by a human | Everything in T2 plus targeted security review | Approval at design and before merge or release |
+| Tier | Examples | Expected approach | Human approval |
+|---|---|---|---|
+| **T0 Trivial** | Typo; small documentation edit; non-functional formatting | Minimal process, direct change, relevant inspection | None beyond the request |
+| **T1 Small** | Localized defect fix; small validation change | Explicit objective, lightweight scope definition, targeted implementation, relevant verification | None beyond the request |
+| **T2 Moderate** | New API functionality; multi-file feature | Requirements and acceptance criteria, structured plan, explicit scope, implementation, verification, review | Agree on the plan before implementing |
+| **T3 High risk** | Database migration; authentication change; infrastructure change; destructive operation | Impact analysis, explicit approval boundaries, detailed planning, rollback or recovery considerations, comprehensive verification | Human review; approval at the defined boundaries |
 
 Rules:
 
+- **Classify by risk, not size.** File count and lines of code are never enough on their own. A one-line authentication or infrastructure change can be T3, and a large mechanical rename can be low risk.
+- **Consider at least:** what breaks if the change is wrong, how easily it can be undone, and whether it touches security, data, or shared infrastructure.
 - **Default to the lowest tier that fits.** Escalate when the agent discovers more risk than expected, and say so.
 - **Approval requests are for real decisions only.** Asking permission for routine, reversible, in-scope steps is overhead, not safety.
 - **Documentation scales too.** T0 and T1 tasks shouldn't produce documents.

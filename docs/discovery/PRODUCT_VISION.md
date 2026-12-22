@@ -12,6 +12,7 @@ It closes the gap between **code an agent produced** and **software that is prof
 
 - **A harness, not an agent.** Claude Code and Codex remain the agents. AgentForge supplies the engineering structure around them: principles, skills, task boundaries, and checks.
 - **Agent-agnostic by design.** Shared content uses open formats: AGENTS.md for instructions and Agent Skills for skills (see [Competitive landscape](COMPETITIVE_LANDSCAPE.md)). Agent-specific adapters are kept thin.
+- **Built for individual developers and open-source maintainers** who use AI coding agents in existing Git repositories (PD-012).
 - **Evidence-oriented.** The aim is that "done" comes with evidence a human can inspect, such as the actual diff, the checks that ran, and their results, rather than the agent's own statement.
 - **Honest about its controls.** It separates guidance the agent *may* follow from checks that run *regardless* of what the agent does.
 - **Developed incrementally** through milestones that the owner accepts explicitly (PD-003, PD-009).
@@ -22,7 +23,7 @@ It closes the gap between **code an agent produced** and **software that is prof
 - Not a hosted service, dashboard, or SaaS product (see [Product scope](PRODUCT_SCOPE.md)).
 - Not an autonomous multi-agent orchestrator.
 - Not a replacement for code review, CI, or human judgment.
-- Not a security sandbox. Advisory instructions are not security controls.
+- Not a security sandbox. Advisory instructions are not security controls, and the scope check reports changes rather than preventing them.
 
 ## Guiding priorities
 
@@ -56,6 +57,8 @@ These statements are what AgentForge **intends** to offer. None is a measured re
 
 **Why automated verification matters.** A deterministic check of the actual change, such as which files changed and whether the tests ran and passed, doesn't depend on the agent's self-report or on the agent remembering to check. It also gives reviewers a consistent artifact to inspect. Automated checks are limited, though: passing checks doesn't prove correctness (see R-002).
 
+The first release includes only the scope part of this: a read-only check of changed paths against task boundaries (PD-014). Running tests and builds is deferred.
+
 **How it could reduce engineering overhead (hypothesis).**
 
 - Reviewers start from a scoped diff with evidence instead of reconstructing intent.
@@ -68,7 +71,7 @@ These statements are what AgentForge **intends** to offer. None is a measured re
 **How it complements existing tools.**
 
 - It uses AGENTS.md and the Agent Skills format instead of competing with them.
-- It can sit alongside spec-driven frameworks such as Spec Kit and OpenSpec or skill frameworks such as Superpowers. Its proposed focus is the verification and governance layer, which the reviewed sources did not describe (see [Competitive landscape §4](COMPETITIVE_LANDSCAPE.md#4-differentiation-hypothesis)).
+- It can sit alongside spec-driven frameworks such as Spec Kit and OpenSpec or skill frameworks such as Superpowers. Its proposed focus is explicit task boundaries, deterministic scope verification, and transparent evidence. The reviewed sources did not describe a deterministic, agent-independent scope check, though they were not reviewed in depth (see [Competitive landscape §4](COMPETITIVE_LANDSCAPE.md#4-differentiation-hypothesis)).
 - It uses the project's existing tests, build, and CI rather than replacing them.
 
 ## Long-term direction

@@ -17,21 +17,22 @@ Control type key ([Engineering philosophy §3](ENGINEERING_PHILOSOPHY.md#3-contr
 
 ## 2. Skills framework
 
-Skills follow the Agent Skills format (REF-003), so one source serves both agents.
+Skills follow the Agent Skills format (REF-003), so one source can serve both agents. The P0 set is approved (PD-030) and described in [Skill portfolio](SKILL_PORTFOLIO.md).
 
 | ID | Skill | Control | Priority |
 |---|---|---|---|
 | CAP-SK-01 | Project discovery | ADV / SEM | P0 |
-| CAP-SK-02 | Requirements analysis (task definition) | ADV / SEM | P0 |
+| CAP-SK-02 | Requirements analysis (task definition) | ADV / SEM | P0, as part of CAP-SK-03 (not a separate skill) |
 | CAP-SK-03 | Task planning | ADV / SEM | P0 |
-| CAP-SK-04 | Implementation (scoped) | ADV | P0 |
-| CAP-SK-05 | Debugging (reproduce → root cause → minimal fix) | ADV | P0 |
-| CAP-SK-06 | Testing | ADV | P1 (P0 if merged into implementation; see Q-005) |
+| CAP-SK-04 | Controlled implementation | ADV | P0 |
+| CAP-SK-05 | Systematic debugging (reproduce → root cause → minimal fix) | ADV | P0 |
+| CAP-SK-06 | Testing | ADV | P0 as part of CAP-SK-04, CAP-SK-05, and CAP-SK-10; separate skill not planned |
 | CAP-SK-07 | Code review | SEM | P0 |
-| CAP-SK-08 | Security review | SEM | P1 |
-| CAP-SK-09 | Documentation | ADV | P1 |
+| CAP-SK-08 | Security review | SEM | P0 concerns inside CAP-SK-04 and CAP-SK-07; separate skill P1 at the earliest |
+| CAP-SK-09 | Documentation | ADV | P0 concerns inside CAP-SK-03, CAP-SK-04, and CAP-SK-07; separate skill P1 at the earliest |
+| CAP-SK-10 | Verification | ADV / SEM | P0 |
 
-The exact P0 skill set is an open question (Q-005). The bias is toward **fewer, higher-quality skills**.
+The bias is toward **fewer, higher-quality skills**. The Verification *skill* (CAP-SK-10) is guidance; the verification *engine* (CAP-VF) is a mechanical check.
 
 ## 3. Agent integrations
 
@@ -68,16 +69,19 @@ The exact P0 skill set is an open question (Q-005). The bias is toward **fewer, 
 
 ## 6. Verification
 
+The scope check (CAP-VF-01 to CAP-VF-03 and CAP-VF-09) is approved as P0 (PD-014). It is read-only: it detects violations and does not prevent writes.
+
 | ID | Capability | Control | Priority |
 |---|---|---|---|
-| CAP-VF-01 | Git change inspection (changed paths, stats) | DET | **P0 if PD-014 approved, else P1** |
-| CAP-VF-02 | Allowed-path validation | DET | **P0 if PD-014 approved, else P1** |
-| CAP-VF-03 | Protected-path detection | DET | **P0 if PD-014 approved, else P1** |
+| CAP-VF-01 | Git change inspection (changed paths, stats) | DET | **P0** |
+| CAP-VF-02 | Allowed-path validation and out-of-scope identification | DET | **P0** |
+| CAP-VF-03 | Protected-path detection | DET | **P0** |
 | CAP-VF-04 | Test execution using the project's own command | DET | P1 |
 | CAP-VF-05 | Build verification | DET | P1 |
-| CAP-VF-06 | Evidence collection into a report | DET | P1 |
+| CAP-VF-06 | Evidence collection into a report (tests, builds) | DET | P1 |
 | CAP-VF-07 | Quality gate report (pass/fail summary) | DET | P1 |
 | CAP-VF-08 | Dependency-change detection (new lockfile entries) | DET | P2 |
+| CAP-VF-09 | Scope result: pass, fail, or indeterminate, with machine-consumable status and human-readable evidence | DET | **P0** |
 
 ## 7. Governance
 
@@ -110,4 +114,4 @@ Behavioral guidance ──► Skills ──► Agent integrations
   Project context
 ```
 
-Verification depends on a declared scope (CAP-WF-02). Evaluation depends on stable verification output. That is why the task definition format is P0 whether or not the deterministic check is in the MVP.
+Verification depends on a declared scope (CAP-WF-02). Evaluation depends on stable verification output. That is why the task definition format and the scope check are both P0.

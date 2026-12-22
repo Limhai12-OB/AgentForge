@@ -8,7 +8,7 @@ This document sets the boundary of the **product** as a whole for the foreseeabl
 - Reusable engineering skills in an open, portable format.
 - Integrations with Claude Code and OpenAI Codex (PD-004), designed so other agents can be added later.
 - Task definition, scope, acceptance criteria, and completion reporting.
-- Local, deterministic verification of repository changes and evidence.
+- Local, deterministic verification of repository changes and evidence. Read-only scope verification is in the first release (PD-014); build and test orchestration is deferred.
 - Project context discovery that respects existing conventions.
 - A reproducible evaluation method and, later, benchmark tasks.
 - Documentation for installation, usage, and contribution.
@@ -38,7 +38,7 @@ The following are excluded. Any exception needs written justification and owner 
 | Enterprise administration (central policy servers, SSO) | Target audience is individuals and maintainers (PD-012) |
 | Complex plugin marketplaces | Distribution can use existing agent plugin mechanisms if needed |
 | Replacing CI/CD, linters, or test frameworks | AgentForge calls the project's tools; it does not replace them |
-| OS-level sandboxing | Provided by agents and platforms, not by AgentForge |
+| OS-level sandboxing or blocking of file writes | Provided by agents and platforms, not by AgentForge. The scope check detects changes; it does not prevent them |
 | Telemetry or usage analytics | Privacy principle (EP-07) |
 
 ## Scope management rule

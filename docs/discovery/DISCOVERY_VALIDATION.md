@@ -1,8 +1,10 @@
 # Discovery Validation (PROMPT-001)
 
-**Date:** 2026-12-21 · **Milestone status:** READY FOR OWNER REVIEW. **Not accepted.** Acceptance is the owner's decision (PD-009).
+**First validated:** 2026-12-21 · **Reassessed:** 2026-12-22 (PROMPT-001.1) · **Not accepted.** Acceptance is the owner's decision (PD-009).
 
-## 1. Validation performed
+Sections 1 and 2 describe the original validation and are kept as a record. Section 3 has the original and reassessed results. The later checks are in [Discovery remediation](DISCOVERY_REMEDIATION.md#4-validation-performed).
+
+## 1. Validation performed (2026-12-21)
 
 | Check | Method | Result |
 |---|---|---|
@@ -16,7 +18,7 @@
 | Markdown linting | **Not performed.** No linter is installed, and none was installed for a documentation-only milestone | Limitation |
 | External links | Checked during research (fetched on 2026-12-21). Not re-checked automatically | Limitation |
 
-## 2. Manual review
+## 2. Manual review (2026-12-21)
 
 - **Consistency of decision statuses:** Only PD-001 to PD-009 are APPROVED, and they match the owner's brief. The tagline is PROPOSED because the brief calls it "proposed." PD-014 is OPEN everywhere it appears.
 - **Current vs. planned:** README, SECURITY, PROJECT_STATUS, and every discovery document state that nothing is implemented.
@@ -26,29 +28,31 @@
 
 ## 3. Acceptance criteria results
 
-| AC | Criterion | Result | Evidence |
-|---|---|---|---|
-| AC-001 | Confirmed project decisions accurately recorded | **PASS** | [Decision register](PRODUCT_DECISION_REGISTER.md) PD-001 to PD-009 |
-| AC-002 | Product vision and problem statement established | **PASS** | [Product vision](PRODUCT_VISION.md), [Problem statement](PROBLEM_STATEMENT.md) |
-| AC-003 | Intended users and practical scenarios documented | **PASS** | [Target users](TARGET_USERS.md), [User scenarios](USER_SCENARIOS.md) (S-01 to S-09) |
-| AC-004 | Competitive research source-backed or marked pending | **PASS** | [Competitive landscape](COMPETITIVE_LANDSCAPE.md), [References](../references/RESEARCH_REFERENCES.md). Gaps are explicitly pending in [Research limitations](RESEARCH_FOUNDATION.md#research-limitations) |
-| AC-005 | Original engineering philosophy documented | **PASS** | [Engineering philosophy](ENGINEERING_PHILOSOPHY.md) |
-| AC-006 | Preliminary capability map established | **PASS** | [Capability map](PRODUCT_CAPABILITY_MAP.md) |
-| AC-007 | MVP boundaries and priorities proposed | **PASS** | [MVP definition](MVP_DEFINITION.md). The PD-014 choice is deliberately left to the owner |
-| AC-008 | Research and evaluation strategy documented | **PASS** | [Evaluation strategy](EVALUATION_STRATEGY.md), [Success metrics](SUCCESS_METRICS.md) |
-| AC-009 | Risks, assumptions, and constraints recorded | **PASS** | [Risk register](RISK_REGISTER.md), [Assumptions and constraints](ASSUMPTIONS_AND_CONSTRAINTS.md) |
-| AC-010 | Approved and proposed decisions clearly separated | **PASS** | Separate sections in the [Decision register](PRODUCT_DECISION_REGISTER.md) |
-| AC-011 | Unresolved owner decisions identified | **PASS** | [Open questions](OPEN_QUESTIONS.md) Q-001 to Q-012 |
-| AC-012 | Open-source foundation documentation established | **PARTIAL** | All files present. SECURITY.md depends on GitHub private vulnerability reporting, which has not been confirmed as enabled (Q-006). The LICENSE copyright holder needs owner confirmation (Q-004) |
-| AC-013 | Roadmap and project status consistent | **PASS** | [Roadmap](../planning/DEVELOPMENT_ROADMAP.md), [Status](../planning/PROJECT_STATUS.md) |
-| AC-014 | Documentation validation completed | **PARTIAL** | Automated link, ID, and placeholder checks plus manual review done. No Markdown linter was available (not installed by design) |
-| AC-015 | No unauthorized application implementation | **PASS** | File inventory: documentation, LICENSE, and `.gitignore` only |
-| AC-016 | No secrets or private information committed | **PASS** (file contents) | Scan in §1. **Note:** commit metadata uses the local Git author email configured on this machine, which becomes public if pushed (see the completion report) |
-| AC-017 | External IP obligations respected | **PASS** | No third-party content copied. Licenses recorded. [IP notes](../references/RESEARCH_REFERENCES.md#intellectual-property-notes) |
-| AC-018 | Repository ready for human review | **PASS** | Local commit created on `main`. Push held for owner authorization (Q-012) |
+| AC | Criterion | Original | Reassessed | Evidence |
+|---|---|---|---|---|
+| AC-001 | Confirmed project decisions accurately recorded | PASS | PASS | [Decision register](PRODUCT_DECISION_REGISTER.md) PD-001 to PD-009, plus the Checkpoint A decisions |
+| AC-002 | Product vision and problem statement established | PASS | PASS | [Product vision](PRODUCT_VISION.md), [Problem statement](PROBLEM_STATEMENT.md) |
+| AC-003 | Intended users and practical scenarios documented | PASS | PASS | [Target users](TARGET_USERS.md), [User scenarios](USER_SCENARIOS.md) (S-01 to S-09) |
+| AC-004 | Competitive research source-backed or marked pending | PASS | PASS | [Competitive landscape](COMPETITIVE_LANDSCAPE.md), [References](../references/RESEARCH_REFERENCES.md). Gaps are explicitly pending in [Research limitations](RESEARCH_FOUNDATION.md#research-limitations) |
+| AC-005 | Original engineering philosophy documented | PASS | PASS | [Engineering philosophy](ENGINEERING_PHILOSOPHY.md) |
+| AC-006 | Preliminary capability map established | PASS | PASS | [Capability map](PRODUCT_CAPABILITY_MAP.md) |
+| AC-007 | MVP boundaries and priorities proposed | PASS | PASS | [MVP definition](MVP_DEFINITION.md). The direction is now approved (PD-013, PD-014) |
+| AC-008 | Research and evaluation strategy documented | PASS | PASS | [Evaluation strategy](EVALUATION_STRATEGY.md), [Success metrics](SUCCESS_METRICS.md) |
+| AC-009 | Risks, assumptions, and constraints recorded | PASS | PASS | [Risk register](RISK_REGISTER.md), [Assumptions and constraints](ASSUMPTIONS_AND_CONSTRAINTS.md) |
+| AC-010 | Approved and proposed decisions clearly separated | PASS | PASS | Separate sections in the [Decision register](PRODUCT_DECISION_REGISTER.md) |
+| AC-011 | Unresolved owner decisions identified | PASS | PASS | [Open questions](OPEN_QUESTIONS.md) Q-001 to Q-029, separated into resolved, open, and deferred |
+| AC-012 | Open-source foundation documentation established | PARTIAL | **PARTIAL** | Copyright holder confirmed (PD-020). Private vulnerability reporting is authorized but **not enabled** (PD-022), so the preferred channel in SECURITY.md does not work yet |
+| AC-013 | Roadmap and project status consistent | PASS | PASS | [Roadmap](../planning/DEVELOPMENT_ROADMAP.md), [Status](../planning/PROJECT_STATUS.md) |
+| AC-014 | Documentation validation completed | PARTIAL | **PASS** | A Markdown linter was run and its structural findings fixed; link, ID, status, and privacy checks repeated ([details](DISCOVERY_REMEDIATION.md#4-validation-performed)) |
+| AC-015 | No unauthorized application implementation | PASS | PASS | File inventory: documentation, LICENSE, and `.gitignore` only |
+| AC-016 | No secrets or private information committed | PASS (file contents only) | **PASS** (contents and metadata) | The unpublished commit was amended to use the noreply address; every commit to be published was checked (PD-031) |
+| AC-017 | External IP obligations respected | PASS | PASS | No third-party content copied. Licenses recorded. [IP notes](../references/RESEARCH_REFERENCES.md#intellectual-property-notes) |
+| AC-018 | Repository ready for human review | PASS | PASS | Remediated baseline ready for review. Publishing is authorized (PD-032) |
+
+**Reassessed total:** 17 PASS, 1 PARTIAL (AC-012).
 
 ## 4. Known limitations
 
-- Research limitations RL-01 to RL-09 ([Research foundation](RESEARCH_FOUNDATION.md#research-limitations)).
+- Research limitations RL-01 to RL-09, except RL-03, which is resolved ([Research foundation](RESEARCH_FOUNDATION.md#research-limitations)).
 - The name is not legally cleared (R-013).
-- No user research. Target users and scenarios are assumptions (A-001, A-002).
+- No user research. The audience is approved, but its needs and the scenarios are assumptions (A-001, A-002).

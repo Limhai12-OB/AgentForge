@@ -1,21 +1,27 @@
 # Target Users
 
-No user research was performed in this milestone (RL-07). The segments and priorities below are **assumptions** for owner review (PD-012).
+No user research was performed in this milestone (RL-07). The owner approved the primary audience (PD-012, Checkpoint A3). The descriptions of what these users need remain **assumptions**.
 
 ## Candidate segments
 
-| ID | Segment | Main need | Fit with AgentForge's direction | Proposed priority |
+| ID | Segment | Main need | Fit with AgentForge's direction | Priority |
 |---|---|---|---|---|
 | U-01 | Individual professional developers using Claude Code or Codex on real repositories | Fewer surprises in diffs; trustworthy "done" | High: owns the repo, chooses tooling, feels the supervision cost | **Primary** |
 | U-02 | Open-source maintainers | Reviewable contributions; scope discipline; protected paths | High: AI-assisted changes arrive often and must be reviewed | **Primary** |
 | U-03 | Small software engineering teams (2–10) | Consistent agent behavior across members and agents | Medium-high: shared configuration and verification matter | Secondary (after MVP) |
 | U-04 | AI-assisted developers new to engineering discipline, including "vibe coders" | Guardrails and guidance | Medium: benefits a lot, but is less likely to tolerate process | Secondary |
 | U-05 | Students and researchers | Learning engineering practice; reproducible experiments | Medium: the evaluation work may interest researchers | Secondary (Phase 9) |
-| U-06 | Professional engineering organizations | Governance, audit, policy | Low for now: needs enterprise features that are out of scope | Deferred |
+| U-06 | Larger engineering organizations | Governance, audit, policy | Low for now: needs enterprise features that are out of scope | Future |
 
-## Recommended initial audience
+## Approved initial audience
 
-**Primary: U-01 and U-02.** These are developers and maintainers who already use Claude Code and/or Codex in existing Git repositories and are comfortable with a terminal.
+**Primary: U-01 and U-02**, working in existing Git repositories:
+
+- individual software developers using AI coding agents
+- open-source maintainers using AI coding agents
+- developers working with existing Git repositories
+
+The first release supports Claude Code and Codex (PD-004), so in practice it reaches users of those two agents first.
 
 Why:
 
@@ -42,4 +48,4 @@ Why:
 
 ## Open questions
 
-Q-002 asks the owner to confirm this audience. Q-008 asks whether light user validation should happen before requirements are finalized.
+Q-002 (audience) is resolved. Q-008 asks whether light user validation should happen before requirements are finalized.

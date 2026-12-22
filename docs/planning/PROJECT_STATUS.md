@@ -1,10 +1,18 @@
 # Project Status
 
-**Last updated:** 2026-12-21
+**Last updated:** 2026-12-22
 
 ## Current phase
 
-**Phase 0: Product discovery.** Milestone PROMPT-001 status: **READY FOR OWNER REVIEW**. It has **not** been accepted.
+**Phase 0: Product discovery.** The PROMPT-001 baseline was remediated in PROMPT-001.1 after the owner's Checkpoint A decisions.
+
+Milestone status: **PARTIALLY COMPLETE**, awaiting owner review. It has **not** been accepted. One authorized item is outstanding: GitHub private vulnerability reporting is not enabled yet ([details](../discovery/DISCOVERY_REMEDIATION.md#manual-step-private-vulnerability-reporting)).
+
+## Approved direction
+
+- **MVP:** six skills, Claude Code and Codex integrations, and deterministic, read-only scope verification (P0).
+- **Audience:** individual developers and open-source maintainers using AI coding agents in existing Git repositories.
+- **Name:** AgentForge is kept. Known conflicts are documented, and the name is not legally cleared.
 
 ## What exists
 
@@ -21,11 +29,10 @@
 
 ## Pending owner input
 
-See [Open questions](../discovery/OPEN_QUESTIONS.md). The most consequential are:
+1. Enable private vulnerability reporting (PD-022).
+2. Review and accept, or reject, the discovery baseline.
 
-1. **Q-001:** Include a minimal deterministic scope check in the MVP?
-2. **Q-002:** Confirm the initial target audience.
-3. **Q-003:** Response to naming conflicts.
+Questions for PROMPT-002 and later are in [Open questions](../discovery/OPEN_QUESTIONS.md). None blocks the start of requirements engineering.
 
 ## Next milestone (not started)
 
@@ -35,7 +42,7 @@ See [Open questions](../discovery/OPEN_QUESTIONS.md). The most consequential are
 
 | Phase | Status |
 |---|---|
-| 0 Product discovery | Ready for owner review |
+| 0 Product discovery | Remediated; one owner action pending; awaiting review |
 | 1 Requirements engineering | Not started |
 | 2 System architecture | Not started |
 | 3 Engineering constitution | Not started |
