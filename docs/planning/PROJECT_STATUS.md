@@ -1,12 +1,12 @@
 # Project Status
 
-**Last updated:** 2026-12-22
+**Last updated:** 2026-12-23
 
 ## Current phase
 
-**Phase 0: Product discovery.** The PROMPT-001 baseline was remediated in PROMPT-001.1 after the owner's Checkpoint A decisions.
+**Phase 0: Product discovery.** The PROMPT-001 baseline was remediated in PROMPT-001.1 after the owner's Checkpoint A decisions, and closed out in PROMPT-001.2.
 
-Milestone status: **PARTIALLY COMPLETE**, awaiting owner review. It has **not** been accepted. One authorized item is outstanding: GitHub private vulnerability reporting is not enabled yet ([details](../discovery/DISCOVERY_REMEDIATION.md#manual-step-private-vulnerability-reporting)).
+Milestone status: **READY FOR FINAL OWNER ACCEPTANCE**. It has **not** been accepted. GitHub private vulnerability reporting, the last outstanding item, is enabled and verified ([closure record](../discovery/DISCOVERY_REMEDIATION.md)).
 
 ## Approved direction
 
@@ -29,8 +29,7 @@ Milestone status: **PARTIALLY COMPLETE**, awaiting owner review. It has **not** 
 
 ## Pending owner input
 
-1. Enable private vulnerability reporting (PD-022).
-2. Review and accept, or reject, the discovery baseline.
+Accept or reject the discovery baseline.
 
 Questions for PROMPT-002 and later are in [Open questions](../discovery/OPEN_QUESTIONS.md). None blocks the start of requirements engineering.
 
@@ -42,7 +41,7 @@ Questions for PROMPT-002 and later are in [Open questions](../discovery/OPEN_QUE
 
 | Phase | Status |
 |---|---|
-| 0 Product discovery | Remediated; one owner action pending; awaiting review |
+| 0 Product discovery | Ready for final owner acceptance |
 | 1 Requirements engineering | Not started |
 | 2 System architecture | Not started |
 | 3 Engineering constitution | Not started |

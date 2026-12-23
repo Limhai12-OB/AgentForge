@@ -10,12 +10,12 @@ Security issues can still affect this repository, for example committed secrets,
 
 **Do not open a public issue containing vulnerability details.**
 
-1. **Preferred:** Use GitHub's private vulnerability reporting for this repository (**Security** tab → **Report a vulnerability**). This is the intended channel, but it is **not enabled yet**.
-2. **Until that option is shown:** Open a public issue titled "Request for private security contact" with **no details**, and the maintainer will arrange a private channel.
+1. **Preferred:** Use GitHub's private vulnerability reporting. Open the repository's **Security** tab and select **Report a vulnerability**, or go straight to the [private report form](https://github.com/Limhai12-OB/AgentForge/security/advisories/new). You need a GitHub account. The report is visible only to you and the maintainer until an advisory is published.
+2. **Only if that option isn't available:** Open a public issue titled "Request for private security contact" with **no details**, and the maintainer will arrange a private channel.
 
 Please include what you found, where it is, its potential impact, and how to reproduce it. The maintainer will acknowledge reports as soon as practicable. This is an early-stage, single-maintainer project, so no response-time commitment is made yet.
 
-> On 2026-12-22 GitHub reported private vulnerability reporting as disabled for this repository. The owner has approved enabling it (decision PD-022). This policy will be updated once that is verified.
+> Private vulnerability reporting is enabled for this repository. This was verified through GitHub's API on 2026-12-23 (decision PD-022).
 
 ## Planned security functionality (not implemented)
 

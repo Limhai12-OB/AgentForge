@@ -75,7 +75,7 @@ This is the single source list for AgentForge discovery documents. Other documen
 
 | ID | Source | URL | Status |
 |---|---|---|---|
-| REF-070 | GitHub REST API: private vulnerability reporting state of this repository | <https://api.github.com/repos/Limhai12-OB/AgentForge/private-vulnerability-reporting> | Verified 2026-12-22 (`"enabled": false`) |
+| REF-070 | GitHub REST API: private vulnerability reporting state of this repository | <https://api.github.com/repos/Limhai12-OB/AgentForge/private-vulnerability-reporting> | Verified 2026-12-23 (`"enabled": true`). Earlier check on 2026-12-22: `"enabled": false` |
 
 ## Research not performed
 

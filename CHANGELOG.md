@@ -21,3 +21,5 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Deterministic, read-only scope verification is now P0 for the first release. Advisory guidance and deterministic verification are described as separate layers.
 - Preliminary task tiers renamed to Trivial, Small, Moderate, and High risk, and classified by risk rather than size.
 - Research limitations classified; Codex skills documentation verified directly.
+- Private vulnerability reporting is enabled and verified, and `SECURITY.md` describes how to use it.
+- Remediation record now uses the independent review's finding IDs (AF-001 to AF-007).

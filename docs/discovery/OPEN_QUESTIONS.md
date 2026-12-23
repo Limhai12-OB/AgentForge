@@ -13,7 +13,7 @@ Questions keep their IDs after they are resolved, so every answer stays traceabl
 | Q-003 | How should the project respond to the "AgentForge" naming conflicts? | Keep the name and acknowledge the conflicts. Package naming is still open (PD-025), and so is the trademark question (RL-06) | PD-024 (A1) |
 | Q-004 | Who is the LICENSE copyright holder? | `Limhai12-OB` | PD-020 (A4) |
 | Q-005 | Which skills are in the P0 set? | Project Discovery, Task Planning, Controlled Implementation, Systematic Debugging, Verification, Code Review | PD-030 (A5) |
-| Q-006 | Will GitHub private vulnerability reporting be enabled? | Yes, authorized. **Action still pending:** it is not enabled yet ([manual step](DISCOVERY_REMEDIATION.md#manual-step-private-vulnerability-reporting)) | PD-022 (A6) |
+| Q-006 | Will GitHub private vulnerability reporting be enabled? | Yes. Enabled by the owner and verified on 2026-12-23 | PD-022 (A6) |
 | Q-012 | Push the discovery baseline to `origin/main`? | Yes, after remediation and validation | PD-032 (A8) |
 
 ## To answer during requirements (PROMPT-002)

@@ -17,7 +17,7 @@ Only decisions the project owner has explicitly approved are marked **APPROVED**
 | A3 | PD-012 | PROPOSED | APPROVED |
 | A4 | PD-020 | PROPOSED | APPROVED |
 | A5 | PD-030 | New (was Q-005) | APPROVED |
-| A6 | PD-022 | PROPOSED | APPROVED (enablement pending) |
+| A6 | PD-022 | PROPOSED | APPROVED (enabled; verified 2026-12-23) |
 | A7 | PD-031 | New | APPROVED |
 | A8 | PD-032 | New (was Q-012) | APPROVED |
 
@@ -235,12 +235,12 @@ All other decisions keep their earlier status. In particular, the programming la
 
 ### PD-022: Vulnerability reporting channel
 
-- **Description:** Use GitHub private vulnerability reporting for this repository. Until it is enabled, reporters open a minimal public issue asking for a private channel and give no details ([SECURITY.md](../../SECURITY.md)).
+- **Description:** Use GitHub private vulnerability reporting for this repository. If the option is ever unavailable, reporters open a minimal public issue asking for a private channel and give no details ([SECURITY.md](../../SECURITY.md)).
 - **Status:** APPROVED (previously PROPOSED) · **Approval reference:** Checkpoint A, A6
 - **Rationale:** A private channel without inventing a contact address.
-- **Implementation state:** **Not enabled.** GitHub's public API returned `"enabled": false` on 2026-12-22. No authenticated GitHub tooling was available to change it. Manual steps are in [Discovery remediation](DISCOVERY_REMEDIATION.md#manual-step-private-vulnerability-reporting).
-- **Consequences:** The owner enables the feature. `SECURITY.md` is updated once that is verified.
-- **Dependencies:** PD-006. · **Approval requirement:** None further; an owner action remains.
+- **Implementation state:** **Enabled.** The owner enabled it, and GitHub's public API returned `"enabled": true` on 2026-12-23 (REF-070). It was disabled when checked on 2026-12-22 ([history](DISCOVERY_REMEDIATION.md#private-vulnerability-reporting-history)).
+- **Consequences:** `SECURITY.md` names this as the preferred channel. The setting should be checked again before the first release (Phase 10).
+- **Dependencies:** PD-006. · **Approval requirement:** Change needs owner approval.
 
 ### PD-023: Code of conduct approach
 
@@ -312,4 +312,5 @@ All other decisions keep their earlier status. In particular, the programming la
 - **Options considered:** Hold / push after remediation and validation.
 - **Rationale:** Owner decision, conditional on successful validation.
 - **Consequences:** No force-push, release, or version tag. Publishing is not milestone acceptance (PD-009).
+- **Implementation state:** Published on 2026-12-22 (commit `99306a2`). The owner separately authorized the closure commit in PROMPT-001.2.
 - **Dependencies:** PD-031. · **Approval requirement:** Applies to this baseline only.

@@ -127,7 +127,7 @@
 - **Objective:** First public release.
 - **Dependencies:** MVP phases complete, including the Phase 6–7 slice; trademark check (RL-06); distribution and package naming (PD-025).
 - **Deliverables:** Release notes; versioning policy; installation verified from scratch; security policy confirmed.
-- **Entry criteria:** MVP acceptance criteria met; private vulnerability reporting enabled and verified (PD-022).
+- **Entry criteria:** MVP acceptance criteria met; private vulnerability reporting still enabled (PD-022; verified 2026-12-23).
 - **Exit criteria:** Owner approves the release.
 - **Major risks:** Naming conflicts (R-013); maintenance burden (R-015).
 - **Required owner approvals:** Release, version, and announcement.

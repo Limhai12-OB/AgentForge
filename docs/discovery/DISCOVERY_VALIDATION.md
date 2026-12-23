@@ -1,6 +1,6 @@
 # Discovery Validation (PROMPT-001)
 
-**First validated:** 2026-12-21 · **Reassessed:** 2026-12-22 (PROMPT-001.1) · **Not accepted.** Acceptance is the owner's decision (PD-009).
+**First validated:** 2026-12-21 · **Reassessed:** 2026-12-22 (PROMPT-001.1) and 2026-12-23 (PROMPT-001.2) · **Not accepted.** Acceptance is the owner's decision (PD-009).
 
 Sections 1 and 2 describe the original validation and are kept as a record. Section 3 has the original and reassessed results. The later checks are in [Discovery remediation](DISCOVERY_REMEDIATION.md#4-validation-performed).
 
@@ -41,15 +41,15 @@ Sections 1 and 2 describe the original validation and are kept as a record. Sect
 | AC-009 | Risks, assumptions, and constraints recorded | PASS | PASS | [Risk register](RISK_REGISTER.md), [Assumptions and constraints](ASSUMPTIONS_AND_CONSTRAINTS.md) |
 | AC-010 | Approved and proposed decisions clearly separated | PASS | PASS | Separate sections in the [Decision register](PRODUCT_DECISION_REGISTER.md) |
 | AC-011 | Unresolved owner decisions identified | PASS | PASS | [Open questions](OPEN_QUESTIONS.md) Q-001 to Q-029, separated into resolved, open, and deferred |
-| AC-012 | Open-source foundation documentation established | PARTIAL | **PARTIAL** | Copyright holder confirmed (PD-020). Private vulnerability reporting is authorized but **not enabled** (PD-022), so the preferred channel in SECURITY.md does not work yet |
+| AC-012 | Open-source foundation documentation established | PARTIAL | **PASS** | All files present. Copyright holder confirmed (PD-020). Private vulnerability reporting is enabled and verified (PD-022, REF-070), and SECURITY.md describes it |
 | AC-013 | Roadmap and project status consistent | PASS | PASS | [Roadmap](../planning/DEVELOPMENT_ROADMAP.md), [Status](../planning/PROJECT_STATUS.md) |
 | AC-014 | Documentation validation completed | PARTIAL | **PASS** | A Markdown linter was run and its structural findings fixed; link, ID, status, and privacy checks repeated ([details](DISCOVERY_REMEDIATION.md#4-validation-performed)) |
 | AC-015 | No unauthorized application implementation | PASS | PASS | File inventory: documentation, LICENSE, and `.gitignore` only |
 | AC-016 | No secrets or private information committed | PASS (file contents only) | **PASS** (contents and metadata) | The unpublished commit was amended to use the noreply address; every commit to be published was checked (PD-031) |
 | AC-017 | External IP obligations respected | PASS | PASS | No third-party content copied. Licenses recorded. [IP notes](../references/RESEARCH_REFERENCES.md#intellectual-property-notes) |
-| AC-018 | Repository ready for human review | PASS | PASS | Remediated baseline ready for review. Publishing is authorized (PD-032) |
+| AC-018 | Repository ready for human review | PASS | PASS | Remediated baseline published (PD-032) and ready for final owner acceptance |
 
-**Reassessed total:** 17 PASS, 1 PARTIAL (AC-012).
+**Reassessed total:** 18 PASS. After PROMPT-001.1 it was 17 PASS and 1 PARTIAL (AC-012); that gap closed on 2026-12-23.
 
 ## 4. Known limitations
 

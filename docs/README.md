@@ -34,7 +34,7 @@ AgentForge is in **Phase 0: Product discovery**. All documents describe intended
 | [PRODUCT_DECISION_REGISTER.md](discovery/PRODUCT_DECISION_REGISTER.md) | Decisions PD-001 to PD-032 |
 | [OPEN_QUESTIONS.md](discovery/OPEN_QUESTIONS.md) | Questions Q-001 to Q-029: resolved, open, deferred |
 | [DISCOVERY_VALIDATION.md](discovery/DISCOVERY_VALIDATION.md) | PROMPT-001 acceptance criteria, reassessed |
-| [DISCOVERY_REMEDIATION.md](discovery/DISCOVERY_REMEDIATION.md) | PROMPT-001.1 remediation record |
+| [DISCOVERY_REMEDIATION.md](discovery/DISCOVERY_REMEDIATION.md) | Remediation and closure record, findings AF-001 to AF-007 |
 
 ## Planning (`planning/`)
 
@@ -60,5 +60,6 @@ AgentForge is in **Phase 0: Product discovery**. All documents describe intended
 | SM- | Success metric |
 | REF- | Research reference |
 | RL- | Research limitation |
+| AF- | Independent review finding |
 | AC- | PROMPT-001 acceptance criterion |
 | RAC- | PROMPT-001.1 remediation acceptance criterion |
